@@ -18,10 +18,9 @@ menu.querySelectorAll('a').forEach(function (a) {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Contact form -> email
-// Enquiries are delivered by Web3Forms (https://web3forms.com) to the email
-// address the access key was created for. The key is not secret; it only
-// allows sending to that one address.
-const WEB3FORMS_ACCESS_KEY = 'PASTE-YOUR-ACCESS-KEY-HERE';
+// Enquiries are posted to our own endpoint (form-api/), which emails them
+// through the GoDaddy Titan mailbox. Set the URL once it is deployed.
+const FORM_ENDPOINT = ''; // e.g. 'https://api.nuthantech.in/enquiry'
 
 const form = document.getElementById('contactForm');
 const msg = document.getElementById('msg');
@@ -32,23 +31,19 @@ form.addEventListener('submit', async function (e) {
     const btn = form.querySelector('button[type="submit"]');
     msg.className = '';
 
-    if (WEB3FORMS_ACCESS_KEY.startsWith('PASTE')) {
+    if (!FORM_ENDPOINT) {
         msg.className = 'err';
         msg.textContent = 'The enquiry form is not connected yet. ' + FALLBACK;
         return;
     }
 
     const data = Object.fromEntries(new FormData(form));
-    data.access_key = WEB3FORMS_ACCESS_KEY;
-    data.subject = 'Website enquiry: ' + (data.interest || 'Demo request') + ' - ' + (data.company || data.name);
-    data.from_name = 'NuthanTech website';
-    data.replyto = data.email;
 
     btn.disabled = true;
     btn.textContent = 'Sending...';
 
     try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(FORM_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(data)
