@@ -18,9 +18,10 @@ menu.querySelectorAll('a').forEach(function (a) {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Contact form -> email
-// Enquiries are posted to our own endpoint (form-api/), which emails them
-// through the GoDaddy Titan mailbox. Set the URL once it is deployed.
-const FORM_ENDPOINT = ''; // e.g. 'https://api.nuthantech.in/enquiry'
+// Enquiries are delivered by Web3Forms (https://web3forms.com) to the email
+// address on the NuthanTech Web3Forms account. The access key is public by
+// design: it can only send to that address.
+const WEB3FORMS_ACCESS_KEY = '40d1f171-50a9-4b96-a6f4-47ebc9b6f01d';
 
 const form = document.getElementById('contactForm');
 const msg = document.getElementById('msg');
@@ -31,22 +32,26 @@ form.addEventListener('submit', async function (e) {
     const btn = form.querySelector('button[type="submit"]');
     msg.className = '';
 
-    if (!FORM_ENDPOINT) {
+    if (!WEB3FORMS_ACCESS_KEY) {
         msg.className = 'err';
         msg.textContent = 'The enquiry form is not connected yet. ' + FALLBACK;
         return;
     }
 
-    const data = Object.fromEntries(new FormData(form));
+    const data = new FormData(form);
+    data.append('access_key', WEB3FORMS_ACCESS_KEY);
+    data.append('subject', 'Website enquiry: ' + (data.get('interest') || 'Demo request') +
+        ' - ' + (data.get('company') || data.get('name')));
+    data.append('from_name', 'NuthanTech website');
 
     btn.disabled = true;
     btn.textContent = 'Sending...';
 
     try {
-        const res = await fetch(FORM_ENDPOINT, {
+        const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(data)
+            headers: { 'Accept': 'application/json' },
+            body: data
         });
         const out = await res.json();
         if (!res.ok || !out.success) throw new Error(out.message || 'Send failed');
