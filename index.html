@@ -1,937 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NuthaTech — IT Infrastructure & Solutions</title>
-  <meta name="description" content="Thoughtful IT infrastructure for startups and SMBs. Server, switching, on-prem, SaaS, CRM — built right, not rushed." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NuthanTech | Quality Software & GxP IT for Pharma and Intermediates</title>
+<meta name="claude:search" content="Company website for NuthanTech, a provider of quality management software, custom applications and GxP IT infrastructure for small and mid-sized pharma, API and intermediates manufacturers. Visitors read about the Quality Suite QMS modules, Part 11 compliance controls, infrastructure services and delivery approach, and request a demo through a contact form. Navy and teal landing page with a product dashboard mock-up.">
+<meta name="description" content="NuthanTech builds and runs compliant quality systems, custom applications and IT infrastructure for small and mid-sized pharma, API and intermediates manufacturers: QMS, SOPs, training, CAPA and 21 CFR Part 11-ready infrastructure.">
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #080D1A;
-      --bg2:       #0E1525;
-      --card:      #111C30;
-      --border:    #1A2640;
-      --gold:      #C8A456;
-      --gold-dim:  #8A6E36;
-      --white:     #EDE9E3;
-      --muted:     #7A8499;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body:    'Inter', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── CANVAS BACKGROUND ── */
-    #grid-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      opacity: 0.18;
-      pointer-events: none;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.4rem 4rem;
-      background: rgba(8,13,26,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--white);
-      text-decoration: none;
-    }
-    .logo span { color: var(--gold); }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--white); }
-
-    .nav-cta {
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-decoration: none;
-      border: 1px solid var(--gold-dim);
-      padding: 0.5rem 1.2rem;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-cta:hover { background: var(--gold); color: var(--bg); }
-
-    /* ── SECTIONS WRAPPER ── */
-    main { position: relative; z-index: 1; }
-
-    section { padding: 7rem 4rem; }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 10rem 4rem 6rem;
-      position: relative;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 2rem;
-      height: 1px;
-      background: var(--gold);
-    }
-
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      max-width: 14ch;
-      margin-bottom: 2rem;
-    }
-    .hero-headline em {
-      font-style: normal;
-      color: var(--gold);
-    }
-
-    .hero-sub {
-      font-family: var(--font-body);
-      font-size: 1.05rem;
-      font-weight: 300;
-      color: var(--muted);
-      max-width: 50ch;
-      line-height: 1.8;
-      margin-bottom: 3rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--bg);
-      background: var(--gold);
-      padding: 0.85rem 2rem;
-      transition: opacity 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.85; }
-
-    .btn-ghost {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--white);
-      border: 1px solid var(--border);
-      padding: 0.85rem 2rem;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-ghost:hover { border-color: var(--white); }
-
-    .hero-badge {
-      position: absolute;
-      right: 4rem;
-      bottom: 6rem;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.4rem;
-    }
-    .hero-badge span {
-      font-family: var(--font-display);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .hero-badge strong {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: -0.03em;
-    }
-
-    /* ── DIVIDER ── */
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-      margin: 0 4rem;
-      width: calc(100% - 8rem);
-    }
-
-    /* ── SERVICES ── */
-    #services { background: var(--bg2); }
-
-    .section-label {
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-      line-height: 1.1;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 55ch;
-      margin-bottom: 4rem;
-      line-height: 1.8;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1px;
-      background: var(--border);
-    }
-
-    .service-card {
-      background: var(--card);
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.25s;
-    }
-    .service-card:hover { background: #162035; }
-    .service-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 2px;
-      height: 0;
-      background: var(--gold);
-      transition: height 0.3s ease;
-    }
-    .service-card:hover::after { height: 100%; }
-
-    .service-icon {
-      width: 2.5rem;
-      height: 2.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--gold);
-    }
-
-    .service-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.01em;
-    }
-
-    .service-card p {
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    /* ── PHILOSOPHY ── */
-    #philosophy {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-
-    .philosophy-visual {
-      position: relative;
-    }
-
-    .timeline-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .timeline-step {
-      display: flex;
-      gap: 1.5rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-    .timeline-step:last-child { border-bottom: none; }
-
-    .step-num {
-      font-family: var(--font-display);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      color: var(--gold);
-      min-width: 2.5rem;
-      padding-top: 0.2rem;
-    }
-
-    .step-body h4 {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.01em;
-    }
-
-    .step-body p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .philosophy-quote {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      font-weight: 300;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-      color: var(--white);
-    }
-    .philosophy-quote strong {
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .philosophy-quote cite {
-      display: block;
-      margin-top: 1.5rem;
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-style: normal;
-    }
-
-    /* ── TOOLS / STACK ── */
-    #stack { background: var(--bg2); }
-
-    .tools-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 3rem;
-    }
-
-    .tool-chip {
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1.1rem;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .tool-chip:hover { border-color: var(--gold-dim); color: var(--white); }
-
-    /* ── WHY US ── */
-    #why {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 3rem;
-    }
-    .why-item {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-    }
-    .why-num {
-      font-family: var(--font-display);
-      font-size: 2.8rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: -0.04em;
-      margin-bottom: 0.75rem;
-    }
-    .why-item h4 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    .why-item p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--bg2);
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .contact-info h2 { margin-bottom: 1rem; }
-    .contact-info p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 2rem;
-    }
-
-    .contact-detail {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .contact-detail a {
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: color 0.2s;
-    }
-    .contact-detail a:hover { color: var(--gold); }
-
-    /* ── FORM ── */
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .field label {
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      padding: 0.8rem 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
-      -webkit-appearance: none;
-    }
-    .field input::placeholder,
-    .field textarea::placeholder { color: #3A4560; }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus { border-color: var(--gold-dim); }
-    .field select { cursor: pointer; }
-    .field textarea { resize: vertical; min-height: 130px; }
-
-    .form-submit {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    #form-status {
-      font-size: 0.82rem;
-      color: var(--gold);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    #form-status.visible { opacity: 1; }
-    #form-status.error { color: #e06060; }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 2.5rem 4rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      z-index: 1;
-    }
-    footer p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-    footer a { color: var(--gold); text-decoration: none; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { display: none; }
-      section { padding: 5rem 1.5rem; }
-      #hero { padding: 9rem 1.5rem 5rem; }
-      #philosophy { grid-template-columns: 1fr; gap: 3rem; }
-      #contact { grid-template-columns: 1fr; gap: 3rem; }
-      #why { grid-template-columns: 1fr; gap: 1.5rem; }
-      .form-row { grid-template-columns: 1fr; }
-      .hero-badge { display: none; }
-      footer { flex-direction: column; gap: 0.75rem; text-align: center; }
-      .divider { margin: 0 1.5rem; width: calc(100% - 3rem); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition-duration: 0.01ms !important; }
-    }
-  </style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-<canvas id="grid-canvas"></canvas>
+<header id="top">
+    <div class="container nav">
+        <a href="#top" class="logo">NUTHAN<span>TECH</span></a>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="logo">Nuthan<span>Tech</span></a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#philosophy">Approach</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Get in Touch</a>
-</nav>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-<main>
-
-  <!-- HERO -->
-  <section id="hero">
-    <p class="hero-eyebrow">IT Infrastructure · Hyderabad, India</p>
-    <h1 class="hero-headline">
-      Built right,<br/><em>not rushed.</em>
-    </h1>
-    <p class="hero-sub">
-      We design and deploy on-prem infrastructure, SaaS solutions, and end-to-end IT architecture for startups and SMBs — taking the time to genuinely understand your business before writing a single line of config.
-    </p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Start a Conversation</a>
-      <a href="#services" class="btn-ghost">Our Services</a>
+        <nav id="menu">
+            <a href="#who">Who we serve</a>
+            <a href="#suite">Quality Suite</a>
+            <a href="#custom">Custom apps</a>
+            <a href="#infra">Infrastructure</a>
+            <a href="#process">Approach</a>
+            <a href="#contact" class="nav-cta">Book a demo</a>
+        </nav>
     </div>
-    <div class="hero-badge">
-      <span>Trusted by</span>
-      <strong>Startups &amp; SMBs</strong>
-      <span>across sectors</span>
-    </div>
-  </section>
+</header>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <p class="section-label">What We Do</p>
-    <h2 class="section-title">End-to-end IT,<br/>your way.</h2>
-    <p class="section-sub">From bare metal to the browser — we own the full stack so you don't have to patch together vendors.</p>
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-grid">
 
-    <div class="services-grid">
+        <div class="hero-copy">
+            <h1>Compliant software and IT for pharma, API and intermediates manufacturers</h1>
 
-      <div class="service-card">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-        <h3>Server & On-Prem Infrastructure</h3>
-        <p>Rack design, provisioning, and management. Proxmox virtualisation, storage clustering, and backup strategies tailored to your scale — not the enterprise next door.</p>
-      </div>
+            <p>
+                NuthanTech delivers <strong>Quality Suite</strong>, our QMS for SOPs, training,
+                deviations, CAPA and change control. We also build custom applications for
+                your plant, and the GxP-ready infrastructure they run on. You get one team that is accountable
+                from the server room to the audit trail.
+            </p>
 
-      <div class="service-card">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        <h3>Switching & Network Solutions</h3>
-        <p>VLAN segmentation, managed switches, structured cabling, and Wi-Fi deployments. Solid foundations that grow without redesign.</p>
-      </div>
+            <div class="hero-actions">
+                <a href="#contact" class="btn">Book a demo</a>
+                <a href="#suite" class="btn btn-ghost">Explore the platform</a>
+            </div>
 
-      <div class="service-card">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <h3>Network Security & pfSense</h3>
-        <p>Firewall rule architecture, VPN tunnels, IDS/IPS, and traffic shaping using pfSense. Security that's layered, not bolted on.</p>
-      </div>
-
-      <div class="service-card">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        <h3>SaaS & CRM Deployment</h3>
-        <p>ERPNext implementation, configuration, and training. A modern ERP that fits your workflow — not the other way around.</p>
-      </div>
-
-      <div class="service-card">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        <h3>Endpoint & Solution Architecture</h3>
-        <p>Unified endpoint management, device policies, and solution blueprints drawn to match your operations — before any hardware ships.</p>
-      </div>
-
-      <div class="service-card">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <h3>Email Security</h3>
-        <p>SPF, DKIM, DMARC hardening, spam filtering, and mail server configuration. Deliverability you can trust; threats you won't see.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PHILOSOPHY -->
-  <section id="philosophy" style="background: var(--bg);">
-    <div class="philosophy-visual">
-      <p class="section-label">Our Approach</p>
-      <h2 class="section-title" style="margin-bottom: 3rem;">How every project runs</h2>
-      <div class="timeline-steps">
-        <div class="timeline-step">
-          <span class="step-num">01</span>
-          <div class="step-body">
-            <h4>Deep Discovery</h4>
-            <p>We spend real time learning your business — workflows, pain points, growth plans — before suggesting anything technical.</p>
-          </div>
+            <ul class="hero-points">
+                <li><i class="fa-solid fa-check"></i> Built for 21 CFR Part 11 & EU GMP Annex 11</li>
+                <li><i class="fa-solid fa-check"></i> On-premise or air-gapped deployment</li>
+                <li><i class="fa-solid fa-check"></i> Based in Hyderabad, India's pharma hub</li>
+            </ul>
         </div>
-        <div class="timeline-step">
-          <span class="step-num">02</span>
-          <div class="step-body">
-            <h4>Solution Architecture</h4>
-            <p>A written blueprint you own, reviewed together, revised until it fits. No surprises once deployment starts.</p>
-          </div>
+
+        <!-- illustrative product preview -->
+        <div class="hero-preview" aria-hidden="true">
+            <div class="pv-bar"><span></span><span></span><span></span><em>Quality Suite · QMS</em></div>
+            <div class="pv-body">
+                <div class="pv-tiles">
+                    <div><b>4</b><small>Open deviations</small></div>
+                    <div><b>7</b><small>CAPAs in progress</small></div>
+                    <div><b>2</b><small>Changes for approval</small></div>
+                    <div><b>96%</b><small>Training complete</small></div>
+                </div>
+                <div class="pv-row"><span class="tag t-amber">Deviation</span>Line 2 reactor temperature excursion<em>Investigation</em></div>
+                <div class="pv-row"><span class="tag t-blue">CAPA</span>Revise gowning SOP and retrain QC staff<em>Effectiveness</em></div>
+                <div class="pv-row"><span class="tag t-teal">Change</span>New supplier for key starting material<em>QA review</em></div>
+                <div class="pv-row"><span class="tag t-red">OOS</span>Assay result, batch INT-2611<em>Phase I</em></div>
+                <div class="pv-sign"><i class="fa-solid fa-signature"></i> Approved by QA Head · reason: Approval · 13-Dec-2026 10:42 UTC</div>
+            </div>
         </div>
-        <div class="timeline-step">
-          <span class="step-num">03</span>
-          <div class="step-body">
-            <h4>Stipulated Timeline</h4>
-            <p>We agree on a realistic schedule upfront. Rushed deployments create technical debt. Ours don't.</p>
-          </div>
+
+    </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="who" class="section-alt">
+    <div class="container">
+        <h2>Who we work with</h2>
+        <p class="lead">
+            Manufacturers who face regulators, customer audits and quality questionnaires, and want
+            systems that are practical to run, sized to their plant and supported locally.
+        </p>
+
+        <div class="cards cards-4">
+            <div class="card">
+                <i class="fa-solid fa-flask"></i>
+                <h3>Pharma intermediates</h3>
+                <p>Document control, change control and supplier audits that hold up when customers audit you.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-vial"></i>
+                <h3>API manufacturers</h3>
+                <p>Deviation, OOS/OOT and CAPA workflows aligned with ICH Q7 and regulatory inspections.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-pills"></i>
+                <h3>Formulation units</h3>
+                <p>SOP lifecycle, role-based training and complaint handling without paper logbooks.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-handshake"></i>
+                <h3>Contract manufacturers</h3>
+                <p>Clean audit trails and exportable records ready for customer and regulatory audits.</p>
+            </div>
         </div>
-        <div class="timeline-step">
-          <span class="step-num">04</span>
-          <div class="step-body">
-            <h4>Handover & Support</h4>
-            <p>Documentation, team training, and post-deployment monitoring. We stay until it's truly running smoothly.</p>
-          </div>
+    </div>
+</section>
+
+<!-- OFFERINGS -->
+<section id="offer">
+    <div class="container">
+        <h2>What we deliver</h2>
+
+        <div class="pillars">
+            <div class="pillar">
+                <div class="pillar-head"><i class="fa-solid fa-clipboard-check"></i><h3>Quality Suite</h3></div>
+                <p>A web-based quality management system covering documents, training and the full QMS, with compliance controls built into the core.</p>
+                <ul>
+                    <li>SOPs, training, deviations, CAPA, change control, audits, complaints, OOS/OOT</li>
+                    <li>Electronic signatures and a tamper-evident audit trail</li>
+                    <li>Implementation, data migration and user training</li>
+                </ul>
+                <a href="#suite" class="link">See the modules <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="pillar">
+                <div class="pillar-head"><i class="fa-solid fa-server"></i><h3>GxP infrastructure</h3></div>
+                <p>Servers, networks, security and backup designed for data integrity and ready for inspection, at your site or managed by us.</p>
+                <ul>
+                    <li>Virtualization, storage and backup with tested restores</li>
+                    <li>Network segmentation for plant, QC lab and office</li>
+                    <li>Active Directory, access control and ongoing managed support</li>
+                </ul>
+                <a href="#infra" class="link">See infrastructure services <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="pillar">
+                <div class="pillar-head"><i class="fa-solid fa-code"></i><h3>Custom applications</h3></div>
+                <p>Web applications built around how your plant actually works, where an off-the-shelf product doesn't fit.</p>
+                <ul>
+                    <li>Electronic logbooks, production and lab tracking</li>
+                    <li>ERPNext extensions, integrations and dashboards</li>
+                    <li>Audit trail and e-signatures where GxP requires them</li>
+                </ul>
+                <a href="#custom" class="link">See custom development <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
-      </div>
     </div>
+</section>
 
-    <div>
-      <blockquote class="philosophy-quote">
-        "We take a good amount of time to <strong>understand the problem</strong> before we build the solution — because the cost of getting it wrong is always higher than the cost of getting it right."
-        <cite>— NuthanTech</cite>
-      </blockquote>
-    </div>
-  </section>
+<!-- QUALITY SUITE MODULES -->
+<section id="suite" class="section-alt">
+    <div class="container">
+        <span class="eyebrow center">Quality Suite</span>
+        <h2>One system for documents, people and quality events</h2>
+        <p class="lead">Each record moves through a controlled workflow with role checks, segregation of duties and an e-signature at every step that needs one.</p>
 
-  <!-- STACK -->
-  <section id="stack">
-    <p class="section-label">Technology Stack</p>
-    <h2 class="section-title">Tools we live in.</h2>
-    <p class="section-sub">Proven open-source and enterprise tooling, chosen for longevity and vendor independence — not licensing lock-in.</p>
-    <div class="tools-row">
-      <span class="tool-chip">Proxmox VE</span>
-      <span class="tool-chip">ERPNext</span>
-      <span class="tool-chip">pfSense / OPNsense</span>
-      <span class="tool-chip">Linux (Debian / Ubuntu)</span>
-      <span class="tool-chip">Harvester HCI</span>
-      <span class="tool-chip">Rancher</span>
-      <span class="tool-chip">VMware</span>
-      <span class="tool-chip">Nginx / HAProxy</span>
-      <span class="tool-chip">WireGuard / OpenVPN</span>
-      <span class="tool-chip">Nextcloud</span>
-      <span class="tool-chip">Zabbix / Grafana</span>
-      <span class="tool-chip">Docker / Compose</span>
-      <span class="tool-chip">Ansible</span>
-      <span class="tool-chip">Let's Encrypt / PKI</span>
-      <span class="tool-chip">Mailcow / Postfix</span>
-      <span class="tool-chip">DMARC / DKIM / SPF</span>
-      <span class="tool-chip">Netdata</span>
-    </div>
-  </section>
-
-  <!-- WHY US -->
-  <section id="why" style="background: var(--bg);">
-    <div class="why-item">
-      <div class="why-num">SMB<br/>First</div>
-      <h4>Not an afterthought</h4>
-      <p>Our entire model is calibrated for startups and small-medium businesses — lean budgets, fast-changing needs, real constraints respected.</p>
-    </div>
-    <div class="why-item">
-      <div class="why-num">No<br/>Rush</div>
-      <h4>Stipulated timelines only</h4>
-      <p>We set and honour a realistic deployment schedule. Every project has a written architecture plan before a single cable is run.</p>
-    </div>
-    <div class="why-item">
-      <div class="why-num">Full<br/>Stack</div>
-      <h4>One partner, full coverage</h4>
-      <p>Network to application layer — you work with one team that understands the whole picture, not a chain of specialists pointing fingers.</p>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-info">
-      <p class="section-label">Get in Touch</p>
-      <h2 class="section-title">Let's talk about your infrastructure.</h2>
-      <p>Tell us where you are and where you want to be. We'll take it from there — no pressure, no boilerplate proposal, just a genuine conversation.</p>
-      <div class="contact-detail">
-        <a href="mailto:srikanth.javvadi@nuthantech.in">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          srikanth.javvadi@nuthantech.in
-        </a>
-        <a href="https://nuthatech.in">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          nuthantech.in · Hyderabad, India
-        </a>
-      </div>
-    </div>
-
-    <!-- <form class="contact-form" id="contactForm" novalidate>
-      <div class="form-row">
-        <div class="field">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Your Name :)" required />
+        <div class="modules">
+            <div class="module">
+                <i class="fa-solid fa-file-shield"></i>
+                <h3>Document control (SOPs)</h3>
+                <p>Automatic numbering, versioning, review and approval, in-app authoring and controlled view-only PDFs with watermarks.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Training (LMS)</h3>
+                <p>Courses, lessons, videos and quizzes. Training assigned when SOPs change, completed with an e-signature.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Deviations</h3>
+                <p>Log, classify, investigate and close deviations, with root cause analysis and links to CAPA.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h3>CAPA</h3>
+                <p>Plan, review, implement and verify effectiveness against measurable criteria before closure.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-code-compare"></i>
+                <h3>Change control</h3>
+                <p>Impact assessment, approvals and SOP and training actions for process, equipment, supplier and system changes.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <h3>OOS / OOT</h3>
+                <p>Structured, phased investigations of out-of-specification and out-of-trend lab results.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-user-check"></i>
+                <h3>Audits</h3>
+                <p>Internal, supplier, customer and regulatory audits: checklists, graded findings, responses and signed reports.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-comment-medical"></i>
+                <h3>Complaints</h3>
+                <p>Capture, investigate and respond to market and customer complaints, escalating to CAPA where needed.</p>
+            </div>
+            <div class="module">
+                <i class="fa-solid fa-book-open"></i>
+                <h3>Knowledge base</h3>
+                <p>Versioned pages, spaces, attachments and full-text search for technical and process know-how.</p>
+            </div>
         </div>
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="you@company.com" required />
+    </div>
+</section>
+
+<!-- CUSTOM APPS -->
+<section id="custom">
+    <div class="container">
+        <span class="eyebrow center">Custom applications</span>
+        <h2>Built for your process, not adapted to someone else's</h2>
+        <p class="lead">We design, build, host and support applications for the work that spreadsheets and paper still handle in your plant.</p>
+
+        <div class="cards cards-3">
+            <div class="card">
+                <i class="fa-solid fa-book"></i>
+                <h3>Electronic logbooks</h3>
+                <p>Equipment usage, cleaning, area and instrument logbooks that replace paper registers.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-industry"></i>
+                <h3>Production tracking</h3>
+                <p>Batch progress, yields and shift handovers, visible to production and QA in one place.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-flask-vial"></i>
+                <h3>Lab & sample tracking</h3>
+                <p>Sample registration, test scheduling and result review for QC and R&amp;D labs.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-truck-field"></i>
+                <h3>Supplier & customer portals</h3>
+                <p>Vendor qualification, document exchange and customer questionnaires in a secure portal.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-plug"></i>
+                <h3>Integrations & ERPNext</h3>
+                <p>ERPNext customisation and connections between your ERP, QMS and plant systems.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Dashboards & reports</h3>
+                <p>Management, quality and production dashboards from the data you already have.</p>
+            </div>
         </div>
-      </div>
-      <div class="field">
-        <label for="company">Company / Organisation</label>
-        <input type="text" id="company" name="company" placeholder="Your Startup or SMB" />
-      </div>
-      <div class="field">
-        <label for="interest">Area of Interest</label>
-        <select id="interest" name="interest">
-          <option value="" disabled selected>Select a service area</option>
-          <option>Server & On-Prem Infrastructure</option>
-          <option>Switching & Networking</option>
-          <option>Network Security / pfSense</option>
-          <option>SaaS / CRM (ERPNext)</option>
-          <option>Endpoint & Solution Architecture</option>
-          <option>Email Security</option>
-          <option>Multiple / Full Stack</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="message">Tell us about your project</label>
-        <textarea id="message" name="message" placeholder="Brief overview — scale, current pain points, timelines you're thinking about..."></textarea>
-      </div>
-      <div class="form-submit">
-        <button type="submit" class="btn-primary" id="submitBtn">Send Message</button>
-        <span id="form-status"></span>
-      </div>
-    </form> -->
-  </section>
+    </div>
+</section>
 
-</main>
+<!-- COMPLIANCE -->
+<section id="compliance" class="section-dark">
+    <div class="container">
+        <span class="eyebrow center light">Data integrity by design</span>
+        <h2>Compliance controls in the code, not just the SOP</h2>
+        <p class="lead">Quality Suite is designed around 21 CFR Part 11, EU GMP Annex 11 and ALCOA+ principles. We provide the traceability documentation your computer-system validation needs.</p>
 
-<!-- FOOTER -->
+        <div class="controls">
+            <div class="control">
+                <i class="fa-solid fa-link"></i>
+                <h3>Tamper-evident audit trail</h3>
+                <p>Who, what, when (UTC), old and new values and the reason, stored append-only and hash-chained so any alteration is detectable.</p>
+            </div>
+            <div class="control">
+                <i class="fa-solid fa-signature"></i>
+                <h3>Electronic signatures</h3>
+                <p>User ID and password re-entered for every signature. Name, date, time and meaning are shown on the record, and the signature is bound to it by hash.</p>
+            </div>
+            <div class="control">
+                <i class="fa-solid fa-user-lock"></i>
+                <h3>Access control</h3>
+                <p>Role-based permissions, record-level visibility and segregation of duties on every action.</p>
+            </div>
+            <div class="control">
+                <i class="fa-solid fa-key"></i>
+                <h3>Password & session policy</h3>
+                <p>Password expiry and history, lockout after failed attempts, forced change on first login and idle session timeout.</p>
+            </div>
+            <div class="control">
+                <i class="fa-solid fa-fingerprint"></i>
+                <h3>File integrity</h3>
+                <p>Every SOP, report and attachment is fingerprinted (SHA-256) and verified on access and nightly.</p>
+            </div>
+            <div class="control">
+                <i class="fa-solid fa-route"></i>
+                <h3>Enforced workflows</h3>
+                <p>Records follow only valid status transitions. Approved records are locked against change.</p>
+            </div>
+        </div>
+
+        <div class="badges">
+            <span>21 CFR Part 11</span>
+            <span>EU GMP Annex 11</span>
+            <span>ALCOA+</span>
+            <span>ICH Q7 / Q10</span>
+            <span>GAMP 5 aligned</span>
+        </div>
+    </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+<section id="infra">
+    <div class="container">
+        <span class="eyebrow center">GxP infrastructure & managed IT</span>
+        <h2>The foundation your auditors will also ask about</h2>
+        <p class="lead">Data integrity doesn't stop at the application. We design, build and run the infrastructure under it, using the same discipline.</p>
+
+        <div class="cards cards-3">
+            <div class="card">
+                <i class="fa-solid fa-cloud"></i>
+                <h3>Servers & virtualization</h3>
+                <p>Proxmox, VMware and Linux and Windows servers, sized for your QMS, ERP and lab applications.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>Network & segmentation</h3>
+                <p>Separate, firewalled zones for plant, QC lab instruments and office, built with Cisco, MikroTik and pfSense.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Security & identity</h3>
+                <p>Active Directory, least-privilege access, firewalls and hardening that supports unique user accountability.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-database"></i>
+                <h3>Backup & disaster recovery</h3>
+                <p>Scheduled database and file backups with documented, tested restores and integrity checks after recovery.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-building"></i>
+                <h3>ERP for manufacturing</h3>
+                <p>ERPNext for inventory, batches, purchasing and accounts, integrated alongside your quality system.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Managed support</h3>
+                <p>Monitoring, patching under change control, user administration and a single point of contact.</p>
+            </div>
+        </div>
+
+        <div class="deploy">
+            <h3>Deploy it your way</h3>
+            <div class="deploy-grid">
+                <div>
+                    <i class="fa-solid fa-industry"></i>
+                    <h4>On-premise</h4>
+                    <p>Runs on your servers inside your plant network. Data never leaves your site.</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-lock"></i>
+                    <h4>Air-gapped</h4>
+                    <p>No internet or CDN dependencies, suitable for isolated and validated networks.</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-hand-holding-hand"></i>
+                    <h4>Managed by NuthanTech</h4>
+                    <p>We install, monitor, back up and upgrade it for you, under change control.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section-alt">
+    <div class="container">
+        <h2>A validated delivery approach</h2>
+        <p class="lead">Every engagement follows a lifecycle your QA team will recognise.</p>
+
+        <ol class="steps">
+            <li><b>1</b><h4>Discovery</h4><p>Your products, sites, current paper or system processes and audit history.</p></li>
+            <li><b>2</b><h4>Gap assessment</h4><p>Infrastructure and data-integrity review against Part 11 and Annex 11.</p></li>
+            <li><b>3</b><h4>Design</h4><p>Workflows, roles, numbering and an infrastructure blueprint.</p></li>
+            <li><b>4</b><h4>Implementation</h4><p>Build, configure, migrate SOPs and training records.</p></li>
+            <li><b>5</b><h4>Validation</h4><p>Documentation and test support for IQ, OQ and PQ, plus user training.</p></li>
+            <li><b>6</b><h4>Support</h4><p>Managed operations, upgrades under change control, periodic review.</p></li>
+        </ol>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+    <div class="container about-grid">
+        <div>
+            <h2 class="left">Why NuthanTech</h2>
+            <p>
+                NuthanTech Solutions was founded by technology professionals with hands-on experience
+                in infrastructure operations, Active Directory, virtualization, networking,
+                cybersecurity and ERP. We now apply that experience to a regulated industry
+                where reliability and traceability are mandatory.
+            </p>
+            <p>
+                We understand your operation before recommending technology, and we
+                stay accountable for both the software and the systems it runs on.
+            </p>
+        </div>
+        <ul class="why">
+            <li><i class="fa-solid fa-scale-balanced"></i><div><b>Right-sized</b><span>Scope, timelines and pricing that fit your plant and team.</span></div></li>
+            <li><i class="fa-solid fa-layer-group"></i><div><b>One accountable team</b><span>Software, custom apps and infrastructure from the same partner, with no finger-pointing.</span></div></li>
+            <li><i class="fa-solid fa-location-dot"></i><div><b>Local to the cluster</b><span>Hyderabad-based, close to the Genome Valley and pharma industrial belt.</span></div></li>
+            <li><i class="fa-solid fa-database"></i><div><b>Your data, your servers</b><span>Self-hosted by default, with no SaaS lock-in.</span></div></li>
+        </ul>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-alt">
+    <div class="container">
+        <h2>Book a demo or talk to us</h2>
+        <p class="lead">Tell us about your site and requirement. Or call or WhatsApp us on <a href="https://wa.me/917386914961" target="_blank" rel="noopener">+91 73869 14961</a>.</p>
+
+        <form id="contactForm">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Full name" required>
+                <input type="email" name="email" placeholder="Work email" required>
+            </div>
+            <div class="form-row">
+                <input type="text" name="company" placeholder="Company name">
+                <input type="tel" name="phone" placeholder="Phone (optional)">
+            </div>
+            <div class="form-row">
+                <select name="segment" required>
+                    <option value="" disabled selected>Type of business</option>
+                    <option>Pharma intermediates</option>
+                    <option>API manufacturer</option>
+                    <option>Formulation unit</option>
+                    <option>Contract manufacturer (CDMO / CMO)</option>
+                    <option>Other</option>
+                </select>
+                <select name="interest" required>
+                    <option value="" disabled selected>I'm interested in</option>
+                    <option>Quality Suite (QMS software)</option>
+                    <option>GxP infrastructure / managed IT</option>
+                    <option>Custom application</option>
+                    <option>More than one of these</option>
+                </select>
+            </div>
+            <textarea name="message" rows="5" placeholder="Current setup, number of users and timelines" required></textarea>
+            <button type="submit" class="btn">Request demo</button>
+        </form>
+
+        <p id="msg" role="status"></p>
+    </div>
+</section>
+
 <footer>
-  <p>© 2025 <a href="#">NuthanTech</a> — nuthantech.in · Hyderabad, India</p>
-  <p style="font-size:0.72rem; color:#3A4560;">IT Infrastructure · Network Security · SaaS Solutions</p>
+    <div class="container footer-grid">
+        <div>
+            <div class="logo">NUTHAN<span>TECH</span></div>
+            <p>Quality software and GxP-ready IT for pharma and intermediates manufacturers.</p>
+        </div>
+        <div>
+            <h4>Platform</h4>
+            <a href="#suite">Quality Suite</a>
+            <a href="#custom">Custom applications</a>
+            <a href="#compliance">Compliance</a>
+            <a href="#infra">Infrastructure</a>
+        </div>
+        <div>
+            <h4>Company</h4>
+            <a href="#about">About</a>
+            <a href="#process">Approach</a>
+            <a href="#contact">Contact</a>
+            <p>Hyderabad, Telangana, India</p>
+            <p><i class="fa-solid fa-phone"></i> <a class="inline" href="tel:+917386914961">+91 73869 14961</a></p>
+        </div>
+    </div>
+    <div class="container copyright">© <span id="year">2026</span> NuthanTech Solutions. All rights reserved.</div>
 </footer>
 
-<!-- SCRIPTS -->
-<script>
-  // ── Animated grid / topology canvas background ──
-  (function() {
-    const canvas = document.getElementById('grid-canvas');
-    const ctx = canvas.getContext('2d');
-    let W, H, points = [], animId;
-    const NUM = 55, GOLD = '#C8A456', LINK_DIST = 160;
+<a class="whatsapp" href="https://wa.me/917386914961" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
 
-    function resize() {
-      W = canvas.width  = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-
-    function initPoints() {
-      points = [];
-      for (let i = 0; i < NUM; i++) {
-        points.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
-        });
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      // move
-      points.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-      });
-      // links
-      for (let i = 0; i < points.length; i++) {
-        for (let j = i + 1; j < points.length; j++) {
-          const dx = points[i].x - points[j].x;
-          const dy = points[i].y - points[j].y;
-          const dist = Math.sqrt(dx*dx + dy*dy);
-          if (dist < LINK_DIST) {
-            const alpha = 1 - dist / LINK_DIST;
-            ctx.beginPath();
-            ctx.strokeStyle = GOLD;
-            ctx.globalAlpha = alpha * 0.35;
-            ctx.lineWidth = 0.6;
-            ctx.moveTo(points[i].x, points[i].y);
-            ctx.lineTo(points[j].x, points[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      // dots
-      ctx.globalAlpha = 0.55;
-      points.forEach(p => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = GOLD;
-        ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      animId = requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', () => { resize(); initPoints(); });
-    resize(); initPoints(); draw();
-  })();
-
-  // ── EmailJS contact form ──
-  // ⚠️  SETUP REQUIRED:
-  //   1. Create a free account at https://emailjs.com
-  //   2. Add an Email Service (Gmail / SMTP) — copy the Service ID
-  //   3. Create an Email Template — copy the Template ID
-  //      Template variables: {{name}}, {{email}}, {{company}}, {{interest}}, {{message}}
-  //      "To email" in template → srikanth.javvadi@nuthantech.in
-  //   4. Copy your Public Key from Account → API Keys
-  //   5. Replace the three placeholder strings below.
-
-  const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
-  const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
-  const form     = document.getElementById('contactForm');
-  const status   = document.getElementById('form-status');
-  const submitBtn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    status.textContent = '';
-    status.className = '';
-
-    const name    = form.name.value.trim();
-    const email   = form.email.value.trim();
-    const message = form.message.value.trim();
-
-    if (!name || !email || !message) {
-      status.textContent = 'Please fill in name, email, and message.';
-      status.className = 'visible error';
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-
-    try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        name:     name,
-        email:    email,
-        company:  form.company.value.trim() || '—',
-        interest: form.interest.value || 'Not specified',
-        message:  message,
-      });
-      status.textContent = 'Message sent! We\'ll be in touch soon.';
-      status.className = 'visible';
-      form.reset();
-    } catch (err) {
-      console.error(err);
-      status.textContent = 'Send failed — please email us directly.';
-      status.className = 'visible error';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Message';
-    }
-  });
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
