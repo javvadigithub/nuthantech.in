@@ -3,4 +3,4 @@ Quality software (Quality Suite QMS), custom applications and GxP-ready IT infra
 
 Static site served by GitHub Pages (`CNAME` → nuthantech.in): `index.html`, `style.css`, `script.js`.
 
-The contact form sends through Web3Forms: set `WEB3FORMS_ACCESS_KEY` in `script.js`.
+The contact form sends through Web3Forms (`WEB3FORMS_ACCESS_KEY` in `script.js`).
